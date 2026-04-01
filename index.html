@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hayk Sabryan — Game Designer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=IBM+Plex+Mono:wght@300;400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #16161e;
+    --bg2: #1c1c26;
+    --bg3: #22222e;
+    --border: #2a2a3a;
+    --border2: #38384a;
+    --accent: #c8a96e;
+    --accent2: #7c6fcd;
+    --text: #e4e2f0;
+    --muted: #7a7888;
+    --dim: #44445a;
+    --green: #6ec896;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: 'IBM Plex Mono', monospace; font-size: 14px; line-height: 1.7; overflow-x: hidden; }
+  body::before { content: ''; position: fixed; inset: 0; background-image: linear-gradient(rgba(124,111,205,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(124,111,205,0.04) 1px, transparent 1px); background-size: 60px 60px; pointer-events: none; z-index: 0; }
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 20px 48px; background: rgba(22,22,30,0.88); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); }
+  .nav-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 15px; letter-spacing: 0.1em; color: var(--text); text-decoration: none; text-transform: uppercase; }
+  .nav-logo span { color: var(--accent2); }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--accent); }
+  .hero { position: relative; min-height: 100vh; display: flex; align-items: center; padding: 120px 48px 80px; z-index: 1; }
+  .hero-inner { max-width: 1100px; width: 100%; }
+  .hero-tag { display: inline-block; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent2); border: 1px solid rgba(124,111,205,0.3); padding: 4px 12px; margin-bottom: 32px; }
+  .hero-name { font-family: 'Syne', sans-serif; font-size: clamp(52px, 8vw, 108px); font-weight: 800; line-height: 0.92; letter-spacing: -0.02em; color: var(--text); margin-bottom: 12px; }
+  .hero-name .line2 { display: block; color: transparent; -webkit-text-stroke: 1px var(--dim); }
+  .hero-subtitle { font-family: 'Instrument Serif', serif; font-style: italic; font-size: clamp(17px, 2.2vw, 24px); color: var(--muted); margin: 28px 0 48px; max-width: 560px; line-height: 1.55; }
+  .hero-meta { display: flex; flex-wrap: wrap; }
+  .hero-stat { display: flex; flex-direction: column; gap: 4px; padding-right: 40px; margin-right: 40px; border-right: 1px solid var(--border); }
+  .hero-stat:last-child { border-right: none; }
+  .hero-stat-num { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 700; color: var(--accent); }
+  .hero-stat-label { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .hero-scroll { position: absolute; bottom: 40px; left: 48px; display: flex; align-items: center; gap: 12px; color: var(--dim); font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; }
+  .hero-scroll::before { content: ''; display: block; width: 48px; height: 1px; background: var(--border2); }
+  section { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; padding: 100px 48px; }
+  .section-header { display: flex; align-items: baseline; gap: 16px; margin-bottom: 60px; }
+  .section-num { font-size: 11px; color: var(--accent2); letter-spacing: 0.15em; }
+  .section-title { font-family: 'Syne', sans-serif; font-size: clamp(26px, 3.5vw, 40px); font-weight: 700; color: var(--text); letter-spacing: -0.01em; }
+  .section-line { flex: 1; height: 1px; background: var(--border); margin-left: 16px; }
+  .featured { background: linear-gradient(135deg, #1e1a42 0%, #1a1830 100%); border: 1px solid rgba(124,111,205,0.25); padding: 56px; margin-bottom: 3px; position: relative; overflow: hidden; }
+  .featured::before { content: ''; position: absolute; top: -80px; right: -80px; width: 400px; height: 400px; border-radius: 50%; background: radial-gradient(circle, rgba(124,111,205,0.12) 0%, transparent 70%); pointer-events: none; }
+  .feat-badge { display: inline-flex; align-items: center; gap: 8px; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--green); border: 1px solid rgba(110,200,150,0.3); padding: 3px 10px; margin-bottom: 24px; }
+  .feat-badge::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--green); }
+  .feat-title { font-family: 'Syne', sans-serif; font-size: clamp(26px, 3.5vw, 48px); font-weight: 800; color: #fff; margin-bottom: 8px; letter-spacing: -0.01em; }
+  .feat-genre { color: rgba(228,226,240,0.4); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 24px; }
+  .feat-desc { font-family: 'Instrument Serif', serif; font-size: 18px; color: rgba(228,226,240,0.72); max-width: 640px; line-height: 1.6; margin-bottom: 28px; }
+  .feat-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+  .tag-light { font-size: 11px; letter-spacing: 0.08em; color: rgba(228,226,240,0.45); border: 1px solid rgba(228,226,240,0.14); padding: 4px 10px; text-transform: uppercase; }
+  .design-notes { background: rgba(124,111,205,0.08); border-left: 2px solid rgba(124,111,205,0.5); padding: 20px 24px; margin-top: 8px; }
+  .design-notes-label { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent2); margin-bottom: 10px; }
+  .design-notes p { color: rgba(228,226,240,0.6); font-size: 13px; line-height: 1.75; }
+  .video-wrap { position: relative; width: 100%; padding-top: 56.25%; margin-top: 28px; background: #000; overflow: hidden; }
+  .video-wrap iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 3px; background: var(--border); }
+  .project-card { background: var(--bg2); padding: 36px; position: relative; overflow: hidden; transition: background 0.25s; display: flex; flex-direction: column; }
+  .project-card:hover { background: var(--bg3); }
+  .project-card::after { content: ''; position: absolute; bottom: 0; left: 0; height: 2px; width: 0; background: var(--accent2); transition: width 0.4s ease; }
+  .project-card:hover::after { width: 100%; }
+  .card-num { font-size: 10px; color: var(--dim); letter-spacing: 0.15em; margin-bottom: 16px; }
+  .card-title { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 6px; letter-spacing: -0.01em; }
+  .card-genre { font-size: 11px; color: var(--accent2); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 16px; }
+  .card-desc { color: var(--muted); font-size: 13px; line-height: 1.7; margin-bottom: 20px; flex: 1; }
+  .card-roles { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+  .role-tag { font-size: 10px; color: var(--dim); border: 1px solid var(--border2); padding: 2px 8px; text-transform: uppercase; letter-spacing: 0.08em; }
+  .card-video { position: relative; width: 100%; padding-top: 56.25%; background: #000; overflow: hidden; margin-top: auto; }
+  .card-video iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+  .pro-card { background: var(--bg2); border: 1px solid var(--border); padding: 40px; margin-bottom: 3px; display: grid; grid-template-columns: 200px 1fr; gap: 48px; transition: border-color 0.3s, background 0.25s; }
+  .pro-card:hover { border-color: var(--accent2); background: var(--bg3); }
+  .pro-company { font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  .pro-role { font-size: 12px; color: var(--accent2); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
+  .pro-date { font-size: 11px; color: var(--muted); letter-spacing: 0.06em; line-height: 1.6; }
+  .pro-desc { font-family: 'Instrument Serif', serif; font-size: 16px; color: var(--muted); line-height: 1.7; margin-bottom: 20px; }
+  .pro-bullets { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .pro-bullets li { font-size: 13px; color: var(--muted); padding-left: 18px; position: relative; line-height: 1.65; }
+  .pro-bullets li::before { content: '—'; position: absolute; left: 0; color: var(--dim); }
+  .beta-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 3px; background: var(--border); }
+  .beta-item { background: var(--bg2); padding: 20px 24px; transition: background 0.2s; }
+  .beta-item:hover { background: var(--bg3); }
+  .beta-name { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+  .beta-note { font-size: 11px; color: var(--muted); line-height: 1.5; }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+  .about-text { font-family: 'Instrument Serif', serif; font-size: 20px; line-height: 1.65; color: var(--muted); }
+  .about-text strong { color: var(--text); font-style: normal; }
+  .about-details { display: flex; flex-direction: column; }
+  .detail-row { display: flex; flex-direction: column; gap: 4px; padding: 20px 0; border-bottom: 1px solid var(--border); }
+  .detail-row:first-child { padding-top: 0; }
+  .detail-row:last-child { border-bottom: none; }
+  .detail-label { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dim); }
+  .detail-value { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 600; color: var(--text); }
+  .contact-block { background: var(--bg2); border: 1px solid var(--border); padding: 80px 64px; text-align: center; }
+  .contact-title { font-family: 'Syne', sans-serif; font-size: clamp(32px, 5vw, 64px); font-weight: 800; letter-spacing: -0.02em; color: var(--text); margin-bottom: 16px; }
+  .contact-sub { font-family: 'Instrument Serif', serif; font-style: italic; font-size: 18px; color: var(--muted); margin-bottom: 48px; max-width: 420px; margin-left: auto; margin-right: auto; line-height: 1.5; }
+  .contact-email { display: inline-block; font-family: 'Syne', sans-serif; font-size: clamp(16px, 2.2vw, 22px); font-weight: 600; color: var(--accent); text-decoration: none; border-bottom: 2px solid rgba(200,169,110,0.3); padding-bottom: 4px; letter-spacing: 0.02em; transition: color 0.2s, border-color 0.2s; }
+  .contact-email:hover { color: var(--accent2); border-color: var(--accent2); }
+  footer { position: relative; z-index: 1; border-top: 1px solid var(--border); padding: 24px 48px; display: flex; justify-content: space-between; align-items: center; color: var(--dim); font-size: 11px; letter-spacing: 0.08em; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  .hero-tag { animation: fadeUp 0.6s ease both; }
+  .hero-name { animation: fadeUp 0.6s 0.1s ease both; }
+  .hero-subtitle { animation: fadeUp 0.6s 0.2s ease both; }
+  .hero-meta { animation: fadeUp 0.6s 0.3s ease both; }
+  .hero-scroll { animation: fadeUp 0.6s 0.5s ease both; }
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero { padding: 100px 24px 60px; }
+    section { padding: 60px 24px; }
+    .featured { padding: 32px 24px; }
+    .pro-card { grid-template-columns: 1fr; gap: 20px; }
+    .about-grid { grid-template-columns: 1fr; }
+    .contact-block { padding: 48px 24px; }
+    footer { padding: 20px 24px; flex-direction: column; gap: 8px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+<nav>
+  <a href="#" class="nav-logo">Hayk <span>Sabryan</span></a>
+  <ul class="nav-links">
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#professional">Professional</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">Game Designer — Systems &amp; Mechanics</div>
+    <h1 class="hero-name">Hayk<br><span class="line2">Sabryan</span></h1>
+    <p class="hero-subtitle">Build it. Play it. Cut what feels wrong. Repeat until it doesn't.</p>
+    <div class="hero-meta">
+      <div class="hero-stat"><span class="hero-stat-num">1M+</span><span class="hero-stat-label">Downloads · Evil Neighbor</span></div>
+      <div class="hero-stat"><span class="hero-stat-num">8+</span><span class="hero-stat-label">Projects shipped or prototyped</span></div>
+      <div class="hero-stat"><span class="hero-stat-num">GGJ</span><span class="hero-stat-label">Global Game Jam alumni</span></div>
+    </div>
+  </div>
+  <div class="hero-scroll">Scroll to explore</div>
+</div>
+<section id="projects">
+  <div class="section-header"><span class="section-num">01</span><h2 class="section-title">Projects</h2><div class="section-line"></div></div>
+  <div class="featured">
+    <div class="feat-badge">Shipped · 1M+ Downloads</div>
+    <h3 class="feat-title">Evil Neighbor: Ghost Escape</h3>
+    <div class="feat-genre">Horror · Puzzle · Mobile · Unity · Android</div>
+    <p class="feat-desc">A mobile horror puzzle game where the player avoids a ghost while solving environmental puzzles to escape. Co-designed and shipped on Google Play — over one million downloads.</p>
+    <div class="feat-tags">
+      <span class="tag-light">Co-Game Designer</span><span class="tag-light">Puzzle Design</span><span class="tag-light">AI Behavior</span><span class="tag-light">Sound Implementation</span><span class="tag-light">Team Management</span><span class="tag-light">3D Assets</span>
+    </div>
+    <div class="design-notes">
+      <div class="design-notes-label">What I was going for</div>
+      <p>The ghost needed to feel threatening without being cheap — if the player dies, it should feel like their mistake, not the game's. Puzzles were paced to give breathing room between tense moments so the fear had somewhere to release. Managing a small cross-functional team meant designs needed to be documented clearly enough for developers and artists to implement without constant hand-holding.</p>
+    </div>
+    <div class="video-wrap"><iframe src="https://www.youtube.com/embed/KLTl_3XGps0" allowfullscreen loading="lazy"></iframe></div>
+  </div>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="card-num">02 — Shipped (Closed Beta)</div>
+      <h3 class="card-title">Evil Forest: Ghost Escape</h3>
+      <div class="card-genre">Horror · Puzzle · Android · Unity</div>
+      <p class="card-desc">Second mobile horror title. Player navigates a winter forest solving puzzles while being hunted. Full ownership of game design, AI, level layout, and team coordination.</p>
+      <div class="card-roles"><span class="role-tag">Game Design</span><span class="role-tag">AI Design</span><span class="role-tag">Level Design</span><span class="role-tag">Puzzle Design</span><span class="role-tag">Team Management</span></div>
+      <div class="card-video"><iframe src="https://www.youtube.com/embed/wZyHewDTqCQ" allowfullscreen loading="lazy"></iframe></div>
+    </div>
+    <div class="project-card">
+      <div class="card-num">03 — Prototype · Solo</div>
+      <h3 class="card-title">Modern Crimson</h3>
+      <div class="card-genre">Roguelike · Top-Down Shooter · Godot · PC</div>
+      <p class="card-desc">Top-down wave shooter inspired by Crimsonland. Designed so a good run feels earned — you barely survive, the upgrades you picked feel like yours. Built and designed entirely solo in Godot.</p>
+      <div class="card-roles"><span class="role-tag">Solo Dev</span><span class="role-tag">Systems Design</span><span class="role-tag">Upgrade Trees</span><span class="role-tag">Wave Design</span></div>
+      <div class="card-video"><iframe src="https://drive.google.com/file/d/13nCVLVAyUvJ0_sN-sIcw9JMLNvpJXtyz/preview" allowfullscreen loading="lazy"></iframe></div>
+    </div>
+    <div class="project-card">
+      <div class="card-num">04 — Prototype · Solo</div>
+      <h3 class="card-title">Inkfront</h3>
+      <div class="card-genre">WW1 · Horde Defense · Godot · PC</div>
+      <p class="card-desc">WW1-themed horde defense built solo in Godot. You man a machine gun holding the line against waves of infantry. Focus on positional pressure, timing, and knowing when you're about to be overrun.</p>
+      <div class="card-roles"><span class="role-tag">Solo Dev</span><span class="role-tag">Encounter Design</span><span class="role-tag">Wave Design</span><span class="role-tag">Playtesting</span></div>
+    </div>
+    <div class="project-card">
+      <div class="card-num">05 — Prototype</div>
+      <h3 class="card-title">Corridor</h3>
+      <div class="card-genre">Horror · Puzzle · Android · Unity</div>
+      <p class="card-desc">PT-inspired episodic horror. An endless corridor where each door makes things worse — escalating audio and ghost presence with no cutscenes, no exposition. Just the loop tightening.</p>
+      <div class="card-roles"><span class="role-tag">Game Design</span><span class="role-tag">Level Design</span><span class="role-tag">Sound Design</span><span class="role-tag">3D Assets</span></div>
+      <div class="card-video"><iframe src="https://drive.google.com/file/d/1FXskA0pZKCoiFR038mSsB5te8vzUllhB/preview" allowfullscreen loading="lazy"></iframe></div>
+    </div>
+    <div class="project-card">
+      <div class="card-num">06 — Game Jam · GGJ · 48hrs</div>
+      <h3 class="card-title">Doc, I've Got a Problem</h3>
+      <div class="card-genre">Comedy · Puzzle · PC · Unity</div>
+      <p class="card-desc">Built in 48 hours on the theme "Healing." An absurd medical puzzle game. Originally planned with many mechanics and patients — features got cut one by one as the deadline hit. I handled everything except code.</p>
+      <div class="card-roles"><span class="role-tag">Game Design</span><span class="role-tag">Puzzle Design</span><span class="role-tag">Art</span></div>
+      <div class="card-video"><iframe src="https://drive.google.com/file/d/1wMYquYaEg45LwlmSj5S2KIY7c--1ADoz/preview" allowfullscreen loading="lazy"></iframe></div>
+    </div>
+    <div class="project-card">
+      <div class="card-num">07 — Prototype</div>
+      <h3 class="card-title">Cannon Fodder</h3>
+      <div class="card-genre">Arcade · Android · Unity</div>
+      <p class="card-desc">Inspired by the satisfaction of artillery fire in Cossacks and American Conquest — trying to capture that moment of impact on mobile. Simple concept, iterated on the feel of the shot.</p>
+      <div class="card-roles"><span class="role-tag">Game Design</span><span class="role-tag">Art</span><span class="role-tag">Playtesting</span></div>
+      <div class="card-video"><iframe src="https://drive.google.com/file/d/1_aF6zTCT_rHn_eEB6kPiXjJhzj1FZ4RD/preview" allowfullscreen loading="lazy"></iframe></div>
+    </div>
+    <div class="project-card">
+      <div class="card-num">08 — Prototype · 2 days</div>
+      <h3 class="card-title">Not Crimsonland</h3>
+      <div class="card-genre">FPS · Shooter · PC · Unity</div>
+      <p class="card-desc">FPS take on Crimsonland with wave survival and a basic upgrade system, built in 2 days. Trees are upside-down brains. Technically rough — the direct ancestor of Modern Crimson.</p>
+      <div class="card-roles"><span class="role-tag">Game Design</span><span class="role-tag">Playtesting</span></div>
+      <div class="card-video"><iframe src="https://drive.google.com/file/d/17zJLjanONy9axPZg9kU0AyK9w-g4UnTZ/preview" allowfullscreen loading="lazy"></iframe></div>
+    </div>
+    <div class="project-card">
+      <div class="card-num">09 — Prototype</div>
+      <h3 class="card-title">David</h3>
+      <div class="card-genre">Hack'n'Slash · Isometric · PC · Unity</div>
+      <p class="card-desc">Isometric hack'n'slash set in Armenian mythology with a cyberpunk twist. First PC project — 3D modeling, animation, texturing, design, and historical research.</p>
+      <div class="card-roles"><span class="role-tag">Game Design</span><span class="role-tag">3D Modeling</span><span class="role-tag">Animation</span><span class="role-tag">Research</span></div>
+      <div class="card-video"><iframe src="https://www.youtube.com/embed/XeQMfjV1_eo" allowfullscreen loading="lazy"></iframe></div>
+    </div>
+  </div>
+</section>
+<section id="professional">
+  <div class="section-header"><span class="section-num">02</span><h2 class="section-title">Professional Work</h2><div class="section-line"></div></div>
+  <div class="pro-card">
+    <div class="pro-left">
+      <div class="pro-company">Horror Mantis Games</div>
+      <div class="pro-role">Game Designer &amp; Generalist</div>
+      <div class="pro-date">2018 – 2019</div>
+    </div>
+    <div class="pro-right">
+      <p class="pro-desc">Core designer at a small mobile studio across multiple projects simultaneously — from prototype to release.</p>
+      <ul class="pro-bullets">
+        <li>Shipped two Android horror titles with a combined 1M+ downloads</li>
+        <li>Designed AI behavior, puzzle systems, level layouts, and player progression</li>
+        <li>Iterated designs based on internal playtesting and analytics</li>
+        <li>3D modeling, texturing, sound implementation, and cross-team coordination</li>
+      </ul>
+    </div>
+  </div>
+  <div style="margin-top: 64px;">
+    <div class="section-header" style="margin-bottom: 20px;">
+      <span class="section-num" style="font-size:10px; color:var(--dim);">—</span>
+      <h3 style="font-family:'Syne',sans-serif; font-size:18px; font-weight:700; color:var(--text);">Beta Testing Credits</h3>
+      <div class="section-line"></div>
+    </div>
+    <p style="color:var(--muted); font-size:12px; margin-bottom:20px;">Invited tester on shipped and unreleased titles — structured bug reports across mechanics, AI, UI, rendering, and optimization.</p>
+    <div class="beta-grid">
+      <div class="beta-item"><div class="beta-name">Escape from Tarkov</div><div class="beta-note">Inventory exploits, animation issues, map access points</div></div>
+      <div class="beta-item"><div class="beta-name">Diplomacy Is Not an Option</div><div class="beta-note">Map generation blockers, animal pathfinding bugs</div></div>
+      <div class="beta-item"><div class="beta-name">Broken Arrow</div><div class="beta-note">UI dropdown issues, optimization, spawning glitches</div></div>
+      <div class="beta-item"><div class="beta-name">Arena Breakout</div><div class="beta-note">Weapon part model scaling inconsistencies</div></div>
+      <div class="beta-item"><div class="beta-name">Fall of an Empire</div><div class="beta-note">Gameplay and systems feedback</div></div>
+      <div class="beta-item"><div class="beta-name">Beyond All Reason</div><div class="beta-note">UI alignment, early party system limitations</div></div>
+    </div>
+  </div>
+</section>
+<section id="about">
+  <div class="section-header"><span class="section-num">03</span><h2 class="section-title">About</h2><div class="section-line"></div></div>
+  <div class="about-grid">
+    <div>
+      <p class="about-text">My design process is simple: <strong>build it, play it, feel whether it works.</strong> If something's off I change it. I don't always know why on the first pass — I just keep playing until the answer shows up.<br><br>What I care about most is how <strong>mechanics interact with each other</strong> — the upgrade that changes how you move, the enemy that punishes a habit you didn't know you had.<br><br>I play a lot of <strong>mechanics-heavy strategy games</strong> — Paradox titles, Arma, anything where systems run deep and decisions have weight. That's shaped how I think about what makes games satisfying.</p>
+    </div>
+    <div class="about-details">
+      <div class="detail-row"><span class="detail-label">Location</span><span class="detail-value">Yerevan, Armenia</span></div>
+      <div class="detail-row"><span class="detail-label">Languages</span><span class="detail-value">Armenian · Russian · English C1 · Norwegian (basic)</span></div>
+      <div class="detail-row"><span class="detail-label">Current Engine</span><span class="detail-value">Godot · Previously Unity</span></div>
+      <div class="detail-row"><span class="detail-label">Tools</span><span class="detail-value">Confluence · Notion · Jira · Blender · Photoshop</span></div>
+      <div class="detail-row"><span class="detail-label">Game Jams</span><span class="detail-value">Global Game Jam — multiple editions</span></div>
+    </div>
+  </div>
+</section>
+<section id="contact" style="padding-top: 0;">
+  <div class="contact-block">
+    <h2 class="contact-title">Let's talk.</h2>
+    <p class="contact-sub">Looking for game design roles — especially where mechanics, systems, and iteration matter.</p>
+    <a href="mailto:hayksabryan@gmail.com" class="contact-email">hayksabryan@gmail.com</a>
+  </div>
+</section>
+<footer>
+  <span>Hayk Sabryan — Game Designer</span>
+  <span>Yerevan, Armenia</span>
+</footer>
+</body>
+</html>
